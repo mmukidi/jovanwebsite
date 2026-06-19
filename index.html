@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d2f24" />
+  <title>Jovan's Football Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Jovan home"><span class="brand-mark">J</span><span>Jovan’s <em>Digest</em></span></a>
+    <nav class="world-nav" aria-label="Choose Jovan's world">
+      <button class="active" data-world="soccer"><span>⚽</span><b>Soccer</b><small>The beautiful game</small></button>
+      <button data-world="rocket"><span>🚀</span><b>Rocket League</b><small>Boost into RLCS</small></button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">⌕</button>
+      <button class="avatar" aria-label="Jovan's profile">JO</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome" id="today">
+      <div><p class="eyebrow">Friday · June 19</p><h1>Good afternoon, Jovan.</h1><p>Your football world, thoughtfully edited.</p></div>
+      <div class="weather"><span>New York</span><strong>76°</strong><small>Perfect match weather</small></div>
+    </section>
+
+    <section class="player-hero">
+      <img src="assets/jovan-cartoon-hero.png" alt="Cartoon-anime Jovan wearing a red Liverpool kit and striking a soccer ball">
+      <div class="player-hero-copy"><p class="eyebrow">Jovan’s player journey</p><h2>Dream big.<br>Train with purpose.</h2><p>Talent opens a door. Daily habits, courage and coachability keep it open.</p><div class="streak-pill"><span>🔥</span><strong id="streakDays">1 day</strong><small>training streak</small></div></div>
+    </section>
+
+    <section class="score-section" id="scores">
+      <div class="section-head"><div><p class="eyebrow">Match centre</p><h2>On the pitch</h2></div><div class="score-tabs" role="tablist"><button class="active" data-filter="all">All</button><button data-filter="live">Live</button><button data-filter="upcoming">Upcoming</button></div></div>
+      <div class="score-row" id="scoreRow"></div><p class="data-note" id="scoreStatus">Loading live match data…</p>
+    </section>
+
+    <section class="lead-grid" id="stories">
+      <article class="hero-story story-click" data-story="-1">
+        <div class="hero-art"><span class="hero-number">10</span><div class="pitch-lines"></div><span class="category light">The beautiful game</span></div>
+        <div class="hero-copy"><p class="kicker">Editor’s pick</p><h2>The quiet genius behind football’s most dangerous spaces</h2><p>Why the smartest playmakers are often three moves ahead—and what we miss when we only watch the ball.</p><div class="byline"><span class="mini-avatar">AM</span><span><strong>Alex Morgan</strong><small>8 min read</small></span><button class="read-btn">Read story <span>→</span></button></div></div>
+      </article>
+      <aside class="daily-brief">
+        <p class="eyebrow">The daily five</p><h3>Everything worth knowing before kickoff</h3><div id="briefList"></div>
+        <button class="text-btn" id="briefBtn">Read the 3-minute brief <span>→</span></button>
+      </aside>
+    </section>
+
+    <section class="latest">
+      <div class="section-head"><div><p class="eyebrow">Curated for Jovan</p><h2>Worth your time</h2></div><div class="story-actions"><button class="quiet-btn" id="refreshFeed">↻ Fresh mix</button><button class="quiet-btn" id="savedFilter">♡ Saved stories</button></div></div>
+      <div class="story-grid" id="storyGrid"></div><p class="data-note" id="newsStatus"></p>
+    </section>
+
+    <section class="world-cup-spotlight">
+      <div class="wc-copy"><p class="eyebrow">World Cup 2026</p><h2>The biggest tournament on earth, live.</h2><p>Follow the stories, breakout stars and fantasy decisions shaping every matchday across Canada, Mexico and the United States.</p><a href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026" target="_blank" rel="noopener">Explore the official tournament hub →</a></div>
+      <div class="wc-stat"><span>48</span><small>nations</small></div><div class="wc-stat"><span>104</span><small>matches</small></div><div class="wc-stat"><span>3</span><small>host nations</small></div>
+    </section>
+
+    <section class="insights-section">
+      <div class="section-head"><div><p class="eyebrow">World Cup fantasy</p><h2>Form players & next-round picks</h2></div><span class="model-note">Based on goals + assists · not a guarantee</span></div>
+      <div class="fantasy-grid" id="fantasyGrid"><p>Loading tournament form…</p></div>
+      <div class="section-head table-head"><div><p class="eyebrow">Club power board</p><h2>The top four</h2></div><div class="table-tabs"><button class="active" data-table="PL">England</button><button data-table="PD">Spain</button><button data-table="CL">Champions League</button></div></div>
+      <div id="clubTable" class="club-table"><p>Loading club tables…</p></div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-intro"><p class="eyebrow">Half-time challenge</p><h2>Jovan’s Matchday Quiz</h2><p>Three expert questions. No VAR, no second guesses.</p><div class="quiz-score"><strong id="quizScore">0</strong><span>points</span></div><small class="quiz-streak" id="quizStreak">🔥 Start today’s quiz streak</small></div>
+      <div class="quiz-card" id="quizCard"></div>
+    </section>
+
+    <section class="player-lab">
+      <div class="section-head"><div><p class="eyebrow">The player lab</p><h2>Train the brain. Build the player.</h2></div><div class="xp-badge"><span>⚡</span><strong id="xpTotal">0 XP</strong></div></div>
+      <div class="lab-grid">
+        <article class="decision-game"><img src="assets/game-intelligence.png" alt="Youth midfielder scanning before receiving the ball"><div class="decision-copy"><p class="eyebrow">Game intelligence</p><h3>What would you do?</h3><div id="decisionGame"></div></div></article>
+        <article class="daily-mission"><p class="eyebrow">Today’s training</p><h3>The 20-minute edge</h3><p>Small work, repeated, becomes your superpower.</p><div id="missionList"></div><div class="mission-progress"><span id="missionBar"></span></div><small id="missionStatus">Complete a mission to earn XP</small></article>
+        <article class="mindset-card"><p class="eyebrow">Pro mindset</p><span class="quote-mark">“</span><h3 id="mindsetText">Make the next play your best play.</h3><p id="mindsetPrompt">After a mistake: breathe, scan, communicate, move.</p><button id="newMindset">Another mindset cue ↻</button></article>
+      </div>
+    </section>
+
+    <section class="pathway-section">
+      <div class="pathway-lead"><p class="eyebrow">NCFC to the next level</p><h2>There isn’t one road to pro.<br>There is a next step.</h2><p>Jovan doesn’t need to solve his entire career at 13. He needs the right challenge now, honest feedback, healthy habits and a love for getting better.</p></div>
+      <div class="path-steps"><div><b>01</b><h3>Own your environment</h3><p>Be reliable at NCFC: arrive early, compete, listen and become the teammate coaches trust.</p></div><div><b>02</b><h3>Build your player profile</h3><p>Develop one standout strength while closing gaps in scanning, weak foot, speed and decision-making.</p></div><div><b>03</b><h3>Seek the next challenge</h3><p>Ask coaches what level is next—higher teams, MLS NEXT opportunities, showcases or first-team pathways.</p></div><div><b>04</b><h3>Keep education strong</h3><p>College soccer, academy soccer and professional routes can overlap. Good grades preserve choices.</p></div></div>
+    </section>
+
+    <section class="journey-stories">
+      <div class="section-head"><div><p class="eyebrow">Real American journeys</p><h2>They started where Jovan is now</h2></div><span class="model-note">Different routes. Same daily courage.</span></div>
+      <div class="journey-grid" id="journeyGrid"></div>
+    </section>
+
+    <section class="newsletter">
+      <div><p class="eyebrow">The weekend edition</p><h2>A better way to follow football.</h2><p>One thoughtful email. The week’s best stories, biggest moments, and ideas worth keeping.</p></div>
+      <form id="newsletterForm"><input type="email" placeholder="Your email address" aria-label="Email address" required><button>Join the list</button></form>
+    </section>
+
+    <section class="rocket-hub" id="rocketHub" hidden>
+      <div class="rl-hero"><img class="rl-hero-image" src="assets/rocket-league-hero.webp" alt="Blue and orange Rocket League cars challenging for the ball"><div class="rl-hero-content"><p class="eyebrow">Jovan’s Rocket League hub</p><h1>Boost. Read.<br>Make the play.</h1><p>RLCS results, elite players, smarter rotations and the habits behind the world’s best.</p><div class="rl-hero-actions"><a href="#rlTraining">Start today’s training <span>→</span></a><div class="rl-live-pill">● RLCS 2026 · Road to Worlds</div></div></div></div>
+
+      <div class="rl-section-head"><div><p class="eyebrow">Tournament centre</p><h2>What’s happening now</h2></div><a href="https://www.rocketleague.com/en/competitive" target="_blank" rel="noopener">Official RLCS hub →</a></div>
+      <div class="rl-event-grid">
+        <article class="rl-event featured"><span class="event-state">MAJOR FINAL</span><p>RLCS Paris Major</p><h3>Karmine Corp</h3><strong>4–1 vs Twisted Minds</strong><small>Karmine Corp reclaimed the French throne in front of Paris.</small></article>
+        <article class="rl-event"><span class="event-state">2v2 RESULT</span><p>RLCS EU 2v2 Open</p><h3>zen + Atow</h3><strong>4–0 final sweep</strong><small>An extraordinary 44–1 game record across the tournament.</small></article>
+        <article class="rl-event"><span class="event-state upcoming">UP NEXT</span><p>RLCS 1v1 Opens</p><h3>Regional battles</h3><strong>June–July</strong><small>Regional winners qualify for the 1v1 World Championship.</small></article>
+        <article class="rl-event"><span class="event-state upcoming">THE BIG ONE</span><p>RLCS World Championship</p><h3>20 teams · 6 days</h3><strong>September</strong><small>The top 16 in points plus four Last Chance qualifiers.</small></article>
+      </div>
+
+      <div class="rl-section-head"><div><p class="eyebrow">Players to watch</p><h2>The current elite</h2></div><span>Form guide · June 2026</span></div>
+      <div class="rl-player-grid">
+        <article><b>01</b><div class="car-orbit purple">Z</div><h3>zen</h3><p>Mechanical ceiling</p><small>Unmatched recoveries, reads and creative control. Won the EU 2v2 Open with Atow.</small><div><span>MECH 98</span><span>IQ 96</span></div></article>
+        <article><b>02</b><div class="car-orbit blue">A</div><h3>Atow</h3><p>Pressure & speed</p><small>Relentless challenges and instant follow-ups make him a devastating partner.</small><div><span>SPEED 97</span><span>PRESS 98</span></div></article>
+        <article><b>03</b><div class="car-orbit orange">BM</div><h3>BeastMode</h3><p>Offensive force</p><small>A 2025 world champion with explosive shooting and fearless solo plays.</small><div><span>SHOT 97</span><span>POWER 98</span></div></article>
+        <article><b>04</b><div class="car-orbit green">D</div><h3>Daniel</h3><p>Complete player</p><small>Elite in every mode, with patient defense and world-class aerial control.</small><div><span>READS 97</span><span>CONTROL 98</span></div></article>
+      </div>
+
+      <div class="rl-training-grid" id="rlTraining">
+        <article class="rotation-challenge"><p class="eyebrow">Rotation room</p><h2>Make the right read</h2><div id="rlScenario"></div></article>
+        <article class="rl-routine"><p class="eyebrow">Today’s mechanics</p><h2>30-minute pro routine</h2><div id="rlMissions"></div><div class="mission-progress"><span id="rlMissionBar"></span></div><small id="rlMissionStatus">Build consistency, not highlight clips.</small></article>
+      </div>
+
+      <div class="rl-path"><div><p class="eyebrow">The real path</p><h2>How players actually go pro</h2><p>There is no academy contract waiting after one ceiling shot. Pros stack ranked consistency, replay study, communication and tournament experience.</p></div><ol><li><b>01</b><span><strong>Master fundamentals</strong>Recoveries, shooting accuracy, boost paths and clean first touches.</span></li><li><b>02</b><span><strong>Reach high-level ranked</strong>Learn to win without blaming teammates. Track decisions, not only MMR.</span></li><li><b>03</b><span><strong>Enter tournaments</strong>Play community events, build a stable team and learn best-of-series pressure.</span></li><li><b>04</b><span><strong>Build reputation</strong>Be coachable, calm and reliable. Skill gets noticed; character gets invited back.</span></li></ol></div>
+
+      <div class="rl-section-head"><div><p class="eyebrow">From ranked to RLCS</p><h2>Success stories</h2></div></div>
+      <div class="rl-story-grid" id="rlStoryGrid"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">J</span><span>Jovan’s <em>Digest</em></span></a><p>Football, edited with care.</p><span>© 2026</span></footer>
+
+  <dialog id="storyDialog"><button class="close-btn" aria-label="Close story">×</button><div class="dialog-progress"></div><article id="dialogContent"></article></dialog>
+  <dialog id="searchDialog" class="search-dialog"><button class="close-btn" aria-label="Close search">×</button><p class="eyebrow">Search the digest</p><input id="searchInput" type="search" placeholder="Players, clubs, competitions…" autofocus><div id="searchResults"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
