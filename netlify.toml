@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/scores"
+  to = "/.netlify/functions/api?type=scores"
+  status = 200
+
+[[redirects]]
+  from = "/api/news"
+  to = "/.netlify/functions/api?type=news"
+  status = 200
+
+[[redirects]]
+  from = "/api/insights"
+  to = "/.netlify/functions/api?type=insights"
+  status = 200
+
